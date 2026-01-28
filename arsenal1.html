@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremierLeagueHUB - 選手一覧</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #10b981;
+            --secondary-color: #f59e0b;
+            --accent-color: #fb923c;
+            --brown-color: #78350f;
+            --header-text-color: #ffffff;
+        }
+
+        /* ページヘッダー */
+        .page-header {
+            position: relative;
+            background-image: url('img/arsenal/アーセナルヘッダー画像.webp');
+            background-size: cover;
+            padding: 70px 0;
+            margin-bottom: 50px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            color: var(--header-text-color);
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        /* 選手カード */
+        .player-card-horizontal {
+            background: #ffffff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            min-width: 300px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            display: flex;
+        }
+
+        .player-card-horizontal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .player-img-wrapper {
+            width: 150px;
+            height: auto;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .player-img-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+        }
+
+        .player-slider {
+            scroll-snap-type: x mandatory;
+            overflow-x: auto;
+            display: flex;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .player-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="player-list.html">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team-list.html">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rank.html">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ページヘッダー -->
+    <header class="page-header">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Arsenal</h1>
+            <div class="mt-4">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-pill">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input id="searchInput" type="text" class="form-control border-start-0 rounded-end-pill"
+                        placeholder="選手名を検索...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <div class="container my-5">
+        <div class="row">
+            <aside class="col-lg-3 mb-4">
+                <div>
+                    <h5 class="fw-bold mb-3">ポジション</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input position-filter" type="checkbox" id="pos-fw" value="FW" checked>
+                        <label class="form-check-label" for="pos-fw">FW</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input position-filter" type="checkbox" id="pos-mf" value="MF" checked>
+                        <label class="form-check-label" for="pos-mf">MF</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input position-filter" type="checkbox" id="pos-df" value="DF" checked>
+                        <label class="form-check-label" for="pos-df">DF</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input position-filter" type="checkbox" id="pos-gk" value="GK" checked>
+                        <label class="form-check-label" for="pos-gk">GK</label>
+                    </div>
+
+                    <h5 class="fw-bold mt-4 mb-3">クラブ</h5>
+                    <select id="clubFilter" class="form-select">
+                        <option value="">すべて</option>
+                        <option value="アーセナル">アーセナル</option>
+                    </select>
+                </div>
+            </aside>
+
+            <main class="col-lg-9">
+                <h4 class="mb-2">GK</h4>
+                <div id="gkSlider" class="player-slider mb-4"></div>
+
+                <h4 class="mb-2">DF</h4>
+                <div id="dfSlider" class="player-slider mb-4"></div>
+
+                <h4 class="mb-2">MF</h4>
+                <div id="mfSlider" class="player-slider mb-4"></div>
+
+                <h4 class="mb-2">FW</h4>
+                <div id="fwSlider" class="player-slider mb-4"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">PremierLeagueHUB</h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const playerData = `
+ラヤ;アーセナル;GK;183;30;img/arsenal/ラヤ.webp
+ケパ;アーセナル;GK;186;31;img/arsenal/ケパ.webp
+サリバ;アーセナル;DF;192;24;img/arsenal/サリバ.webp
+モスケラ;アーセナル;DF;191;21;img/arsenal/モスケラ.webp
+ホワイト;アーセナル;DF;186;28;img/arsenal/ホワイト.webp
+インカピエ;アーセナル;DF;184;23;img/arsenal/インカピエ.webp
+マガリャンイス;アーセナル;DF;190;27;img/arsenal/マガリャンイス.webp
+ティンバー;アーセナル;DF;179;24;img/arsenal/ティンバー.webp
+カラフィオーリ;アーセナル;DF;188;23;img/arsenal/カラフィオーリ.webp
+ルイス・スケリー;アーセナル;DF;178;19;img/arsenal/スケリー.webp
+ウーデゴーア;アーセナル;MF;178;26;img/arsenal/ウーデゴーア.webp
+ノアゴール;アーセナル;MF;186;31;img/arsenal/ノアゴール.webp
+ヌワネリ;アーセナル;MF;176;18;img/arsenal/ヌワネリ.webp
+メリーノ;アーセナル;MF;188;29;img/arsenal/メリーノ.webp
+スビメンディ;アーセナル;MF;181;26;img/arsenal/スビメンディ.webp
+ライス;アーセナル;MF;185;26;img/arsenal/ライス.webp
+サカ;アーセナル;FW;178;24;img/arsenal/サカ.webp
+ジェズス;アーセナル;FW;175;28;img/arsenal/ジェズス.webp
+エゼ;アーセナル;FW;178;27;img/arsenal/エゼ.webp
+マルティネッリ;アーセナル;FW;176;24;img/arsenal/マルティネッリ.webp
+ギェケレシュ;アーセナル;FW;189;27;img/arsenal/ギョケレシュ.webp
+トロサール;アーセナル;FW;171;31;img/arsenal/トロサール.webp
+マドゥエケ;アーセナル;FW;182;23;img/arsenal/マドゥエケ.webp
+ハヴァーツ;アーセナル;FW;183;26;img/arsenal/ハヴァーツ.webp
+ダウマン;アーセナル;FW;183;15;img/arsenal/ダウマン.webp
+`;
+
+        const players = playerData.trim().split("\n").map(line => {
+            const [name, club, position, height, age, img] = line.split(";");
+            return { name, club, position, height, age, img };
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        const positionCheckboxes = document.querySelectorAll(".position-filter");
+        const clubFilter = document.getElementById("clubFilter");
+
+        function renderPlayersByPosition(list) {
+            const gkSlider = document.getElementById("gkSlider");
+            const dfSlider = document.getElementById("dfSlider");
+            const mfSlider = document.getElementById("mfSlider");
+            const fwSlider = document.getElementById("fwSlider");
+
+            [gkSlider, dfSlider, mfSlider, fwSlider].forEach(s => s.innerHTML = "");
+
+            list.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "player-card-horizontal";
+                card.innerHTML = `
+                    <div class="player-img-wrapper">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="player-info">
+                        <h5 class="fw-bold mb-2">${p.name}</h5>
+                        <p class="text-muted small mb-2">${p.club} : ${p.position}</p>
+                        <div class="d-flex justify-content-between mb-2">
+                            <div><small class="text-muted">身長</small><br><strong>${p.height}cm</strong></div>
+                            <div><small class="text-muted">年齢</small><br><strong>${p.age}</strong></div>
+                        </div>
+                        <button class="btn btn-outline-success w-100 rounded-pill" onclick="location.href='player-guide.html'">
+                            詳細を見る <i class="bi bi-arrow-right"></i></button>
+                            </div>
+                            `;
+
+                if (p.position === "GK") gkSlider.appendChild(card);
+                else if (p.position === "DF") dfSlider.appendChild(card);
+                else if (p.position === "MF") mfSlider.appendChild(card);
+                else if (p.position === "FW") fwSlider.appendChild(card);
+            });
+        }
+
+        function filterPlayers() {
+            const searchText = searchInput.value.toLowerCase();
+            const selectedPositions = Array.from(positionCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+            const selectedClub = clubFilter.value;
+
+            const filtered = players.filter(p => {
+                return p.name.toLowerCase().includes(searchText)
+                    && selectedPositions.includes(p.position)
+                    && (selectedClub === "" || p.club === selectedClub);
+            });
+
+            renderPlayersByPosition(filtered);
+        }
+
+        searchInput.addEventListener("input", filterPlayers);
+        positionCheckboxes.forEach(cb => cb.addEventListener("change", filterPlayers));
+        clubFilter.addEventListener("change", filterPlayers);
+
+        renderPlayersByPosition(players);
+    </script>
+</body>
+
+</html>

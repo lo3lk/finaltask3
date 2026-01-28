@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremierLeagueHUB - 選手一覧</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
+    <style>
+        /* ページヘッダー */
+        .page-header {
+            position: relative;
+            background-image: url('img/選手一覧ヘッダー画像.webp');
+            background-size: cover;
+            padding: 132px 0;
+            margin-bottom: 50px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        /* カード全体 */
+        .official-player-card {
+            width: 300px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 下部情報 */
+        .player-detail {
+            padding: 16px 18px 18px;
+        }
+
+        /* 名前（名） */
+        .player-firstname {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #9ca3af;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        /* 名前＋番号 */
+        .player-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        /* 苗字 */
+        .player-lastname {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* 背番号 */
+        .player-number {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        /* GK 横スクロール */
+        .player-row {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        /* カードサイズ固定（横スクロール必須） */
+        .official-player-card {
+            flex: 0 0 280px;
+        }
+
+        .player-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+
+        @media (max-width: 992px) {
+            .player-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team-list.html">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rank.html">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">記録投稿</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ページヘッダー -->
+    <header class="page-header">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">選手一覧</h1>
+            <p class="lead">プレミアリーグの選手情報を掲載</p>
+            <div class="mt-4">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-pill">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input id="searchInput" type="text" class="form-control border-start-0 rounded-end-pill"
+                        placeholder="選手名を検索...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <div class="container my-5">
+        <div class="row">
+
+            <!-- サイドバー -->
+            <aside class="col-lg-3 mb-4">
+                <div>
+                    <h5 class="fw-bold mb-3">ポジション</h5>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">FW</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">MF</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">DF</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">GK</label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- メインエリア -->
+            <main class="col-lg-9">
+
+                <!-- GK -->
+                <h3 class="position-title">GOALKEEPERS</h3>
+                <div class="player-row">
+                    <a href="player-guide.html" class="player-card-link">
+                        <div class="official-player-card">
+                            <div class="player-photo">
+                                <img src="img/arsenal/ラヤ.webp" alt="David Raya">
+                            </div>
+
+                            <div class="player-detail">
+                                <div class="player-firstname">DAVID</div>
+
+                                <div class="player-main">
+                                    <span class="player-lastname">RAYA</span>
+                                    <span class="player-number">1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="player-guide.html" class="player-card-link">
+                        <div class="official-player-card">
+                            <div class="player-photo">
+                                <img src="img/arsenal/ケパ.webp" alt="Kepa Arrizabalaga">
+                            </div>
+
+                            <div class="player-detail">
+                                <div class="player-firstname">KEPA</div>
+
+                                <div class="player-main">
+                                    <span class="player-lastname">ARRIZABALAGA</span>
+                                    <span class="player-number">13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="player-guide.html" class="player-card-link">
+                        <div class="official-player-card">
+                            <div class="player-photo">
+                                <img src="img/arsenal/トミー.webp" alt="Tommy Setford">
+                            </div>
+
+                            <div class="player-detail">
+                                <div class="player-firstname">TOMMY</div>
+
+                                <div class="player-main">
+                                    <span class="player-lastname">SETFORD</span>
+                                    <span class="player-number">35</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+                <!-- DEFENDERS -->
+                <h3 class="position-title">DEFENDERS</h3>
+                <div class="player-row">
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/サリバ.webp" alt="William Saliba">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">WILLIAM</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">SALIBA</span>
+                                <span class="player-number">2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/モスケラ.webp" alt="Christian Mosquera">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">CHRISTIAN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">MOSQUERA</span>
+                                <span class="player-number">3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ホワイト.webp" alt="Ben White">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">BEN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">WHITE</span>
+                                <span class="player-number">4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/インカピエ.webp" alt="Piero Hincapie">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">PIERO</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">HINCAPIÉ</span>
+                                <span class="player-number">5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/マガリャンイス.webp" alt="Gabriel Magalhaes">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">GABRIEL</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">MAGALHÃES</span>
+                                <span class="player-number">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ティンバー.webp" alt="Jurrien Timber">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">JURRIËN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">TIMBER</span>
+                                <span class="player-number">12</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/スケリー.webp" alt="Myles Lewis-Skelly">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">MYLES</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">LEWIS-SKELLY</span>
+                                <span class="player-number">41</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- MIDFIELDERS -->
+                <h3 class="position-title">MIDFIELDERS</h3>
+                <div class="player-row">
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ウーデゴーア.webp" alt="Martin Odegaard">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">MARTIN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">ØDEGAARD</span>
+                                <span class="player-number">8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ライス.webp" alt="Declan Rice">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">DECLAN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">RICE</span>
+                                <span class="player-number">41</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/メリーノ.webp" alt="Mikel Merino">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">MIKEL</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">MERINO</span>
+                                <span class="player-number">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/スビメンディ.webp" alt="Martin Zubimendi">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">MARTIN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">ZUBIMENDI</span>
+                                <span class="player-number">36</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ヌワネリ.webp" alt="Ethan Nwaneri">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">ETHAN</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">NWANERI</span>
+                                <span class="player-number">53</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FORWARDS -->
+                <h3 class="position-title">FORWARDS</h3>
+                <div class="player-row">
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/サカ.webp" alt="Bukayo Saka">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">BUKAYO</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">SAKA</span>
+                                <span class="player-number">7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/マルティネッリ.webp" alt="Gabriel Martinelli">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">GABRIEL</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">MARTINELLI</span>
+                                <span class="player-number">11</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ハヴァーツ.webp" alt="Kai Havertz">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">KAI</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">HAVERTZ</span>
+                                <span class="player-number">29</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/ジェズス.webp" alt="Gabriel Jesus">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">GABRIEL</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">JESUS</span>
+                                <span class="player-number">9</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="official-player-card">
+                        <div class="player-photo">
+                            <img src="img/arsenal/トロサール.webp" alt="Leandro Trossard">
+                        </div>
+
+                        <div class="player-detail">
+                            <div class="player-firstname">LEANDRO</div>
+
+                            <div class="player-main">
+                                <span class="player-lastname">TROSSARD</span>
+                                <span class="player-number">19</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">PremierLeagueHUB</h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

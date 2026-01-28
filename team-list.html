@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PremierLeague HUB - クラブ一覧</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
+
+    <style>
+        /* ページヘッダー */
+        .page-header {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            padding: 183px 0;
+            margin-bottom: 50px;
+            transition: background-image 1s ease-in-out;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            /* 黒い影で文字をくっきり表示（視認性アップ） */
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .club-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .club-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .club-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        /* クラブカード（枠のない通常状態） */
+        .club-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            /* 影を付ける */
+            transition: all 0.3s ease;
+            /* アニメーションを滑らかに */
+            height: 100%;
+            position: relative;
+            /* 後で擬似要素を重ねるため必要 */
+            z-index: 1;
+            /* 擬似要素より上に表示 */
+        }
+
+        /* ホバーした時にだけ表示する “グラデーション枠” */
+        .club-card::after {
+            content: "";
+            /* 擬似要素を表示するため必要 */
+            position: absolute;
+            /* 親要素の位置に重ねる */
+            inset: 0;
+            /* 上下左右を親ぴったりに */
+            border-radius: 30px;
+            padding: 5px;
+            /* 枠の太さ */
+
+            /* グラデーションの線を作る */
+            background: linear-gradient(45deg, #38003c, #00ff87);
+
+            /* 透明な部分を作り、枠だけ見せる */
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+            opacity: 0;
+            /* 初期状態は透明（表示しない） */
+            transition: opacity 0.3s ease;
+            /* ふわっと出すアニメーション */
+            pointer-events: none;
+            /* これがないと詳細を見るボタンが押せない */
+        }
+
+        /* ホバー時の動き */
+        .club-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            /* ちょっと浮く＆拡大 */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            /* 影を強める */
+        }
+
+        /* ホバー時は枠を表示 */
+        .club-card:hover::after {
+            opacity: 1;
+            /* 枠がふわっと表示 */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="player-list.html">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rank.html">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">記録投稿</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ページヘッダー -->
+    <header class="page-header">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3" style="color: white;">クラブ一覧</h1>
+        </div>
+    </header>
+    <div class="container my-5">
+        <div class="row g-4">
+            <!-- Arsenal -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/アーセナル.webp" class="club-logo" alt="Arsenal">
+                    <h5 class="fw-bold mt-3">アーセナル</h5>
+                    <p class="text-muted small">エミレーツ・スタジアム</p>
+                    <a href="team/arsenal.html" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Aston Villa -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/アストン・ヴィラ.webp" class="club-logo" alt="Aston Villa">
+                    <h5 class="fw-bold mt-3">アストン・ヴィラ</h5>
+                    <p class="text-muted small">ヴィラ・パーク</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Bournemouth -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ボーンマス.webp" class="club-logo" alt="Bournemouth">
+                    <h5 class="fw-bold mt-3">ボーンマス</h5>
+                    <p class="text-muted small">ヴァイタリティ・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Brentford -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ブレントフォード.webp" class="club-logo" alt="Brentford">
+                    <h5 class="fw-bold mt-3">ブレントフォード</h5>
+                    <p class="text-muted small">コミュニティ・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Brighton -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ブライトン.webp" class="club-logo" alt="Brighton">
+                    <h5 class="fw-bold mt-3">ブライトン</h5>
+                    <p class="text-muted small">AMEXスタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Burnley -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/バーンリー.webp" class="club-logo" alt="Burnley">
+                    <h5 class="fw-bold mt-3">バーンリー</h5>
+                    <p class="text-muted small">ターフ・ムーア</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Chelsea -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/チェルシー.webp" class="club-logo" alt="Chelsea">
+                    <h5 class="fw-bold mt-3">チェルシー</h5>
+                    <p class="text-muted small">スタンフォード・ブリッジ</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Crystal Palace -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/パレス.webp" class="club-logo" alt="Crystal Palace">
+                    <h5 class="fw-bold mt-3">クリスタル・パレス</h5>
+                    <p class="text-muted small">セルハースト・パーク</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Everton -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/エヴァートン.webp" class="club-logo" alt="Everton">
+                    <h5 class="fw-bold mt-3">エヴァートン</h5>
+                    <p class="text-muted small">グディソン・パーク</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Fulham -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/フラム.webp" class="club-logo" alt="Fulham">
+                    <h5 class="fw-bold mt-3">フラム</h5>
+                    <p class="text-muted small">クレイヴン・コテージ</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Liverpool -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/リヴァプール.webp" class="club-logo" alt="Liverpool">
+                    <h5 class="fw-bold mt-3">リヴァプール</h5>
+                    <p class="text-muted small">アンフィールド</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Man City -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/シティ.webp" class="club-logo" alt="Man City">
+                    <h5 class="fw-bold mt-3">マンチェスター・C</h5>
+                    <p class="text-muted small">エティハド・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Man United -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ユナイテッド.webp" class="club-logo" alt="Man United">
+                    <h5 class="fw-bold mt-3">マンチェスター・U</h5>
+                    <p class="text-muted small">オールド・トラッフォード</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Newcastle -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ニューカッスル.webp" class="club-logo" alt="Newcastle">
+                    <h5 class="fw-bold mt-3">ニューカッスル</h5>
+                    <p class="text-muted small">セント・ジェームズ・パーク</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Nottingham Forest -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ノッティンガム.webp" class="club-logo" alt="Forest">
+                    <h5 class="fw-bold mt-3">N・フォレスト</h5>
+                    <p class="text-muted small">シティ・グラウンド</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Tottenham -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/トッテナム.webp" class="club-logo" alt="Tottenham">
+                    <h5 class="fw-bold mt-3">トッテナム</h5>
+                    <p class="text-muted small">トッテナム・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- West Ham -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ウエストハム.webp" class="club-logo" alt="West Ham">
+                    <h5 class="fw-bold mt-3">ウェストハム</h5>
+                    <p class="text-muted small">ロンドン・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Wolves -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/ウルブス.webp" class="club-logo" alt="Wolves">
+                    <h5 class="fw-bold mt-3">ウルヴァーハンプトン</h5>
+                    <p class="text-muted small">モリニュー・スタジアム</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Sunderland -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/サンダーランド.webp" class="club-logo" alt="Sunderland">
+                    <h5 class="fw-bold mt-3">サンダーランド</h5>
+                    <p class="text-muted small">スタジアム・オブ・ライト</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+
+            <!-- Leeds United -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="club-card">
+                    <img src="img/team/リーズ.webp" class="club-logo" alt="Leeds United">
+                    <h5 class="fw-bold mt-3">リーズ</h5>
+                    <p class="text-muted small">エランド・ロード</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">詳細</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const header = document.querySelector('.page-header');
+
+        const images = [
+            'img/header/アーセナル.webp',
+            'img/header/シティ.webp',
+            'img/header/リヴァプール.webp',
+            'img/header/ユナイテッド.webp',
+            'img/header/トッテナム.webp',
+            'img/header/チェルシー.webp'
+
+        ];
+
+        let currentIndex = 0;
+
+        // 初期表示
+        header.style.backgroundImage = `url(${images[0]})`;
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            header.style.backgroundImage = `url(${images[currentIndex]})`;
+        }, 4000); // 4秒ごとに切り替え
+    </script>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi text-danger"></i> PremierLeagueHUB
+                    </h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

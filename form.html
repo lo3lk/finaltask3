@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremierLeagueHUB-記録投稿</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
+    <style>
+        :root {
+            --primary-color: #37003c;
+            /* プレミアリーグの象徴的なパープル */
+            --secondary-color: #00ff85;
+            /* ネオングリーン（アクセント・CTA） */
+            --accent-color: #ff2882;
+            /* ピンク（強調・ホバー） */
+            --brown-color: #2b0030;
+            /* ダークパープル（背景・フッター向け） */
+        }
+
+        .page-header {
+            position: relative;
+            background-image: url(img/試合記録.webp);
+            background-size: cover;
+            padding: 160px 0;
+            margin-bottom: 50px;
+            z-index: 1;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            /* 黒い影で文字をくっきり表示（視認性アップ） */
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+        
+
+        .form-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            color: var(--brown-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--brown-color);
+            margin-bottom: 8px;
+        }
+
+        .required-mark {
+            color: #ef4444;
+            margin-left: 3px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 12px 18px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .category-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .category-option {
+            position: relative;
+        }
+
+        .category-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .category-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            text-align: center;
+        }
+
+        .category-label i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .category-label:hover {
+            border-color: var(--primary-color);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .category-option input[type="radio"]:checked+.category-label {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            font-weight: 700;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #e5e7eb;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .file-upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: var(--brown-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .upload-hint {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .image-preview-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .image-preview {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-preview .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .date-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-input-group input {
+            flex: 1;
+        }
+
+        .quick-date-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .quick-date-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-draft {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-draft:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .help-text {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .info-card-title {
+            font-weight: 700;
+            color: var(--brown-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .info-card ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            color: var(--brown-color);
+            margin-bottom: 8px;
+        }
+
+        /* Toast通知スタイル */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast-custom {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: none;
+            min-width: 350px;
+        }
+
+        .toast-custom .toast-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px 20px 0 0;
+            border: none;
+            padding: 15px 20px;
+        }
+
+        .toast-custom .toast-body {
+            padding: 20px;
+            color: var(--brown-color);
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .mood-option {
+            cursor: pointer;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .mood-option:hover,
+        .mood-option.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            min-height: 50px;
+        }
+
+        .tag-item {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tag-item .remove-tag {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .tag-item .remove-tag:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .tag-input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            min-width: 100px;
+            padding: 5px;
+        }
+
+        .suggested-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .suggested-tag {
+            background: white;
+            border: 2px solid #e5e7eb;
+            color: var(--brown-color);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggested-tag:hover {
+            border-color: var(--primary-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="player-list.html">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team-list.html">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rank.html">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">記録投稿</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ページヘッダー -->
+    <div class="page-header">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold mb-3" style="color: #ffffff;">
+                    <i class="bi bi-trophy-fill"></i> プレミアリーグ投稿
+                </h1>
+                <p class="lead" style="color: #ffffff;">
+                    クラブ・試合・選手についての情報や分析を共有しよう
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <!-- フォーム -->
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <form id="recordForm">
+
+                        <!-- 基本情報 -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="bi bi-info-circle-fill"></i>
+                                基本情報
+                            </h3>
+
+                            <div class="mb-4">
+                                <label class="form-label">クラブを選択<span class="required-mark">*</span></label>
+                                <select class="form-select" required>
+                                    <option value="">選択してください</option>
+                                    <option value="man_city">マンチェスター・シティ</option>
+                                    <option value="arsenal">アーセナル</option>
+                                    <option value="liverpool">リヴァプール</option>
+                                    <option value="man_united">マンチェスター・ユナイテッド</option>
+                                    <option value="chelsea">チェルシー</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">投稿日・試合日<span class="required-mark">*</span></label>
+                                <div class="date-input-group">
+                                    <input type="datetime-local" class="form-control" id="recordDate" required>
+                                    <button type="button" class="quick-date-btn" onclick="setToday()">
+                                        <i class="bi bi-calendar-check"></i> 今日
+                                    </button>
+                                </div>
+                                <div class="help-text">
+                                    <i class="bi bi-info-circle"></i> 投稿または試合が行われた日時を入力してください
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">投稿カテゴリ<span class="required-mark">*</span></label>
+                                <div class="category-options">
+
+                                    <div class="category-option">
+                                        <input type="radio" name="category" id="cat-match" value="match" required>
+                                        <label for="cat-match" class="category-label">
+                                            <i class="bi bi-joystick" style="color:#22c55e;"></i>
+                                            <span>試合レビュー</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="category-option">
+                                        <input type="radio" name="category" id="cat-analysis" value="analysis">
+                                        <label for="cat-analysis" class="category-label">
+                                            <i class="bi bi-bar-chart-line" style="color:#3b82f6;"></i>
+                                            <span>戦術分析</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="category-option">
+                                        <input type="radio" name="category" id="cat-player" value="player">
+                                        <label for="cat-player" class="category-label">
+                                            <i class="bi bi-person-fill" style="color:#f59e0b;"></i>
+                                            <span>選手評価</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="category-option">
+                                        <input type="radio" name="category" id="cat-news" value="news">
+                                        <label for="cat-news" class="category-label">
+                                            <i class="bi bi-newspaper" style="color:#ec4899;"></i>
+                                            <span>ニュース</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="category-option">
+                                        <input type="radio" name="category" id="cat-other" value="other">
+                                        <label for="cat-other" class="category-label">
+                                            <i class="bi bi-three-dots" style="color:#6b7280;"></i>
+                                            <span>その他</span>
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 投稿内容 -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="bi bi-chat-left-text-fill"></i>
+                                投稿内容
+                            </h3>
+
+                            <div class="mb-4">
+                                <label class="form-label">タイトル<span class="required-mark">*</span></label>
+                                <input type="text" class="form-control" placeholder="例：アーセナル完勝の理由／シティの強さを分析" required>
+                                <div class="help-text">
+                                    <i class="bi bi-lightbulb"></i> 投稿内容が一目でわかるタイトルにしましょう
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">本文<span class="required-mark">*</span></label>
+                                <textarea class="form-control" rows="6" placeholder="試合内容、戦術、注目選手、感想などを自由に書いてください..."
+                                    required></textarea>
+                                <div class="help-text">
+                                    <i class="bi bi-chat-quote"></i> データ・感想・考察などを詳しく書くと読みやすくなります
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 数値データ（任意） -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="bi bi-graph-up-arrow"></i>
+                                試合データ（任意）
+                            </h3>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">ポゼッション率</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" placeholder="65">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">シュート数</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" placeholder="14">
+                                        <span class="input-group-text">本</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">枠内シュート</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" placeholder="7">
+                                        <span class="input-group-text">本</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">スコア</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="3 - 1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 画像 -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="bi bi-images"></i>
+                                画像を追加（任意）
+                            </h3>
+
+                            <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                                <i class="bi bi-cloud-upload"></i>
+                                <div class="upload-text">クリックまたはドラッグ&ドロップ</div>
+                                <div class="upload-hint">PNG, JPG（最大5MB・10枚まで）</div>
+                                <input type="file" id="fileInput" multiple accept="image/*" style="display:none;"
+                                    onchange="previewImages(event)">
+                            </div>
+
+                            <div class="image-preview-container" id="imagePreviewContainer"></div>
+                        </div>
+
+                        <!-- タグ -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="bi bi-tags-fill"></i>
+                                タグ（任意）
+                            </h3>
+
+                            <div class="mb-3">
+                                <div class="tag-input-container" id="tagContainer">
+                                    <input type="text" class="tag-input-field" id="tagInput" placeholder="タグを入力してEnter">
+                                </div>
+                                <div class="help-text">
+                                    <i class="bi bi-info-circle"></i> Enterキーでタグを追加できます
+                                </div>
+                            </div>
+
+                            <div class="suggested-tags">
+                                <span class="suggested-tag" onclick="addTag('プレミアリーグ')">#プレミアリーグ</span>
+                                <span class="suggested-tag" onclick="addTag('戦術')">#戦術</span>
+                                <span class="suggested-tag" onclick="addTag('試合分析')">#試合分析</span>
+                                <span class="suggested-tag" onclick="addTag('神試合')">#神試合</span>
+                                <span class="suggested-tag" onclick="addTag('選手評価')">#選手評価</span>
+                            </div>
+                        </div>
+
+                        <!-- ボタン -->
+                        <div class="text-center mt-4">
+                            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                                <button type="button" class="btn btn-draft" onclick="saveDraft()">
+                                    <i class="bi bi-save"></i> 下書き保存
+                                </button>
+                                <button type="submit" class="btn btn-submit">
+                                    <i class="bi bi-check-circle"></i> 投稿する
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- サイドバー -->
+            <div class="col-lg-4">
+
+                <!-- 投稿のポイント -->
+                <div class="info-card">
+                    <h5 class="info-card-title">
+                        <i class="bi bi-lightbulb-fill"></i> 投稿のポイント
+                    </h5>
+                    <ul>
+                        <li>試合の流れやターニングポイントを意識して書くと読みやすくなります</li>
+                        <li>フォーメーションや配置の変化に注目すると分析記事として質が上がります</li>
+                        <li>数字（支配率・シュート数）を使うと説得力が増します</li>
+                        <li>自分の意見と事実を分けて書くと伝わりやすくなります</li>
+                    </ul>
+                </div>
+
+                <!-- 今月の投稿状況 -->
+                <div class="info-card">
+                    <h5 class="info-card-title">
+                        <i class="bi bi-bar-chart-line-fill"></i> 今月の投稿状況
+                    </h5>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>投稿数</span>
+                            <strong style="color: var(--primary-color);">
+                                8件 / 10件
+                            </strong>
+                        </div>
+
+                        <div class="progress" style="height: 10px; border-radius: 10px;">
+                            <div class="progress-bar"
+                                style="width: 80%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="mb-0" style="color: var(--brown-color);">
+                            <i class="bi bi-trophy-fill text-warning"></i>
+                            あと2投稿で目標達成！
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 最近の投稿 -->
+                <div class="info-card">
+                    <h5 class="info-card-title">
+                        <i class="bi bi-clock-history"></i> 最近の投稿
+                    </h5>
+
+                    <div class="small">
+                        <div class="d-flex justify-content-between mb-2 pb-2"
+                            style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                            <span>アーセナル vs リヴァプール</span>
+                            <span class="text-muted">12/03</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2 pb-2"
+                            style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                            <span>シティのビルドアップ分析</span>
+                            <span class="text-muted">11/28</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span>注目若手選手評価</span>
+                            <span class="text-muted">11/22</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast通知 -->
+    <div class="toast-container">
+
+        <!-- 投稿成功 -->
+        <div class="toast toast-custom" id="successToast" role="alert">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong class="me-auto">投稿完了</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                <i class="bi bi-party-popper"></i>
+                クラブ投稿が正常に公開されました！
+            </div>
+        </div>
+
+        <!-- 下書き保存 -->
+        <div class="toast toast-custom" id="draftToast" role="alert">
+            <div class="toast-header" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
+                <i class="bi bi-save-fill me-2"></i>
+                <strong class="me-auto">下書き保存</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                <i class="bi bi-bookmark-check"></i>
+                下書きとして保存されました。後で編集できます。
+            </div>
+        </div>
+
+        <!-- エラー -->
+        <div class="toast toast-custom" id="errorToast" role="alert">
+            <div class="toast-header" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong class="me-auto">入力エラー</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                必須項目が未入力です。内容を確認してください。
+            </div>
+        </div>
+
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi text-danger"></i> PremierLeagueHUB
+                    </h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 今日の日時を設定
+        function setToday() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const dateTimeString = `${year}-${month}-${day}T${hours}:${minutes}`;
+            document.getElementById('recordDate').value = dateTimeString;
+        }
+
+        // ページ読み込み時に今日の日時を設定
+        window.addEventListener('DOMContentLoaded', setToday);
+
+        // 気分セレクター
+        document.querySelectorAll('.mood-option').forEach(option => {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.mood-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 画像プレビュー
+        let selectedFiles = [];
+
+        function previewImages(event) {
+            const files = Array.from(event.target.files);
+            const container = document.getElementById('imagePreviewContainer');
+
+            files.forEach((file, index) => {
+                if (selectedFiles.length >= 10) {
+                    alert('最大10枚まで選択できます');
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('ファイルサイズは5MB以下にしてください');
+                    return;
+                }
+
+                selectedFiles.push(file);
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const preview = document.createElement('div');
+                    preview.className = 'image-preview';
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="プレビュー">
+                        <button class="remove-btn" onclick="removeImage(${selectedFiles.length - 1})">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    `;
+                    container.appendChild(preview);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeImage(index) {
+            selectedFiles.splice(index, 1);
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+
+            selectedFiles.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.createElement('div');
+                    preview.className = 'image-preview';
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="プレビュー">
+                        <button class="remove-btn" onclick="removeImage(${idx})">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    `;
+                    container.appendChild(preview);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // タグ機能
+        let tags = [];
+
+        function addTag(tagText) {
+            if (!tagText || tagText.trim() === '') return;
+
+            if (tags.includes(tagText)) {
+                alert('このタグは既に追加されています');
+                return;
+            }
+
+            if (tags.length >= 10) {
+                alert('タグは最大10個まで追加できます');
+                return;
+            }
+
+            tags.push(tagText);
+            renderTags();
+        }
+
+        function removeTag(index) {
+            tags.splice(index, 1);
+            renderTags();
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagContainer');
+            const input = document.getElementById('tagInput');
+
+            container.innerHTML = '';
+
+            tags.forEach((tag, index) => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag-item';
+                tagElement.innerHTML = `
+                    <span>${tag}</span>
+                    <span class="remove-tag" onclick="removeTag(${index})">×</span>
+                `;
+                container.appendChild(tagElement);
+            });
+
+            const newInput = input.cloneNode(true);
+            container.appendChild(newInput);
+
+            newInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const value = this.value.trim();
+                    if (value) {
+                        addTag(value);
+                        this.value = '';
+                    }
+                }
+            });
+        }
+
+        // 初期化
+        document.getElementById('tagInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const value = this.value.trim();
+                if (value) {
+                    addTag(value);
+                    this.value = '';
+                }
+            }
+        });
+
+        // フォーム送信
+        document.getElementById('recordForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // バリデーション
+            const form = e.target;
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                showToast('errorToast');
+                return;
+            }
+
+            // 成功トースト表示
+            showToast('successToast');
+
+            // フォームリセット（オプション）
+            setTimeout(() => {
+                form.reset();
+                tags = [];
+                selectedFiles = [];
+                document.getElementById('imagePreviewContainer').innerHTML = '';
+                document.getElementById('tagContainer').innerHTML = '<input type="text" class="tag-input-field" id="tagInput" placeholder="タグを入力してEnter">';
+                document.querySelectorAll('.mood-option').forEach(opt => opt.classList.remove('active'));
+                document.querySelector('.mood-option[data-mood="normal"]').classList.add('active');
+                setToday();
+            }, 2000);
+        });
+
+        // 下書き保存
+        function saveDraft() {
+            showToast('draftToast');
+        }
+
+        // Toast表示関数
+        function showToast(toastId) {
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, {
+                autohide: true,
+                delay: 5000
+            });
+            toast.show();
+        }
+
+        // ドラッグ&ドロップ機能
+        const uploadArea = document.querySelector('.file-upload-area');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--primary-color)';
+            uploadArea.style.background = 'rgba(16, 185, 129, 0.05)';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '#e5e7eb';
+            uploadArea.style.background = '#fafafa';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#e5e7eb';
+            uploadArea.style.background = '#fafafa';
+
+            const files = e.dataTransfer.files;
+            const fileInput = document.getElementById('fileInput');
+            fileInput.files = files;
+
+            const event = new Event('change', { bubbles: true });
+            fileInput.dispatchEvent(event);
+        });
+    </script>
+</body>
+
+</html>

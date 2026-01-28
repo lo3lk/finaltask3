@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremierLeagueHUB - ガイド</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
+    <style>
+        :root {
+            --primary-color: #10b981;
+            --secondary-color: #f59e0b;
+            --accent-color: #fb923c;
+            --brown-color: #78350f;
+        }
+
+        .page-header {
+            position: relative;
+            background-image: url(img/guide-header.webp);
+            background-size: cover;
+            padding: 184px 0;
+            margin-bottom: 50px;
+            z-index: 1;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            /* 黒い影で文字をくっきり表示（視認性アップ） */
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .guide-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .guide-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .accordion-custom .accordion-item {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .accordion-custom .accordion-button {
+            background-color: white;
+            color: var(--brown-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 20px 25px;
+            border-radius: 20px;
+        }
+
+        .accordion-custom .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, #ffffff, #00ff87);
+            color: var(--brown-color);
+            box-shadow: none;
+        }
+
+        .accordion-custom .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2378350f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-custom .accordion-body {
+            padding: 25px;
+            background-color: #fefefe;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .warning-box {
+            background: #dcfce7;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #eaaafe;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 25px;
+            height: 25px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 8px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            width: 100%;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .tag-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .step-card {
+                padding-left: 20px;
+                padding-top: 80px;
+            }
+
+            .step-number {
+                left: 50%;
+                transform: translateX(-50%);
+                top: 15px;
+            }
+
+            .category-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .guide-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="player-list.html">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team-list.html">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rank.html">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">記録投稿</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ページヘッダー -->
+    <div class="page-header">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold mb-3" style="color: #ffffff;">
+                    プレミアリーグ完全ガイド
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 検索ボックス -->
+        <div class="search-box">
+            <div class="d-flex align-items-center">
+                <input type="text" class="flex-grow-1" placeholder="クラブ名・選手名・ルールを検索…">
+                <button type="button">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- カテゴリー選択 -->
+        <section class="mb-5">
+            <h2 class="text-center fw-bold mb-4" style="color: black;">
+                <i class="bi bi-grid-3x3-gap-fill"></i> カテゴリーから探す
+            </h2>
+
+            <div class="row g-4">
+                <!-- クラブ -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card text-center">
+                        <div class="category-icon"
+                            style="background: rgba(16, 185, 129, 0.1); color: var(--primary-color);">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--brown-color);">クラブ</h5>
+                        <p class="text-muted small mb-0">20クラブ</p>
+                    </div>
+                </div>
+
+                <!-- 選手 -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card text-center">
+                        <div class="category-icon"
+                            style="background: rgba(251, 146, 60, 0.1); color: var(--accent-color);">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--brown-color);">選手</h5>
+                        <p class="text-muted small mb-0">注目選手多数</p>
+                    </div>
+                </div>
+
+                <!-- 順位表 -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card text-center">
+                        <div class="category-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--brown-color);">順位表</h5>
+                        <p class="text-muted small mb-0">最新ランキング</p>
+                    </div>
+                </div>
+
+                <!-- ルール・観戦ガイド -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card text-center">
+                        <div class="category-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: var(--brown-color);">ルール・観戦ガイド</h5>
+                        <p class="text-muted small mb-0">初心者向け</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="row">
+            <!-- メインコンテンツ -->
+            <div class="col-lg-8">
+                <!-- 人気ガイド -->
+                <section class="mb-5">
+                    <h3 class="fw-bold mb-4" style="color: var(--brown-color);">
+                        <i class="bi bi-star-fill text-warning"></i> 人気のガイド
+                    </h3>
+
+                    <div class="guide-card">
+                        <div class="d-flex align-items-center">
+                            <div class="guide-icon"
+                                style="background: rgba(16, 185, 129, 0.1); color: var(--primary-color);">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" style="color: var(--brown-color);">
+                                    プレミアリーグ完全ガイド
+                                </h5>
+                                <p class="text-muted mb-2 small">
+                                    リーグの仕組み・順位決定方法を初心者向けに解説
+                                </p>
+                                <div>
+                                    <span class="tag-badge">基礎</span>
+                                    <span class="tag-badge">初心者</span>
+                                    <span class="tag-badge">ルール</span>
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-right fs-4" style="color: var(--primary-color);"></i>
+                        </div>
+                    </div>
+
+                    <div class="guide-card">
+                        <div class="d-flex align-items-center">
+                            <div class="guide-icon"
+                                style="background: rgba(251, 146, 60, 0.1); color: var(--accent-color);">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" style="color: var(--brown-color);">
+                                    ビッグ6クラブ徹底解説
+                                </h5>
+                                <p class="text-muted mb-2 small">
+                                    アーセナル・リヴァプールなど強豪クラブの歴史と特徴
+                                </p>
+                                <div>
+                                    <span class="tag-badge">クラブ</span>
+                                    <span class="tag-badge">ビッグ6</span>
+                                    <span class="tag-badge">強豪</span>
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-right fs-4" style="color: var(--primary-color);"></i>
+                        </div>
+                    </div>
+
+                    <div class="guide-card">
+                        <div class="d-flex align-items-center">
+                            <div class="guide-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" style="color: var(--brown-color);">
+                                    今季注目のスター選手
+                                </h5>
+                                <p class="text-muted mb-2 small">
+                                    得点王候補・若手有望株をピックアップ
+                                </p>
+                                <div>
+                                    <span class="tag-badge">選手</span>
+                                    <span class="tag-badge">注目</span>
+                                    <span class="tag-badge">今季</span>
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-right fs-4" style="color: var(--primary-color);"></i>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 詳細ガイド -->
+                <section class="mb-5">
+                    <h3 class="fw-bold mb-4" style="color: black;">
+                        <i class="bi bi-book-half"></i> プレミアリーグ完全ガイド
+                    </h3>
+
+                    <div class="accordion accordion-custom" id="leagueGuideAccordion">
+
+                        <!-- STEP1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#step1">
+                                    <i class="bi bi-1-circle-fill me-2" style="color: var(--primary-color);"></i>
+                                    プレミアリーグとは？
+                                </button>
+                            </h2>
+                            <div id="step1" class="accordion-collapse collapse show"
+                                data-bs-parent="#leagueGuideAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mb-3">リーグの基本情報</h5>
+                                    <ul class="checklist">
+                                        <li>イングランドの最上位サッカーリーグ</li>
+                                        <li>全20クラブが参加</li>
+                                        <li>世界最高峰と称されるプロリーグ</li>
+                                        <li>1992年に設立</li>
+                                    </ul>
+
+                                    <div class="tip-box">
+                                        <h6 class="fw-bold mb-2">
+                                            <i class="bi bi-lightbulb-fill text-warning"></i> ワンポイント
+                                        </h6>
+                                        <p class="mb-0">
+                                            スピード・フィジカル・戦術レベルが非常に高く、世界中にファンがいます。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#step2">
+                                    <i class="bi bi-2-circle-fill me-2" style="color: var(--primary-color);"></i>
+                                    シーズンの仕組み
+                                </button>
+                            </h2>
+                            <div id="step2" class="accordion-collapse collapse" data-bs-parent="#leagueGuideAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mb-3">リーグ形式</h5>
+
+                                    <div class="step-card">
+                                        <div class="step-number">1</div>
+                                        <h6 class="fw-bold mb-2">試合数</h6>
+                                        <p class="mb-0">1クラブにつき38試合（ホーム＆アウェイ）</p>
+                                    </div>
+
+                                    <div class="step-card">
+                                        <div class="step-number">2</div>
+                                        <h6 class="fw-bold mb-2">勝ち点制度</h6>
+                                        <p class="mb-0">勝利：3点／引き分け：1点／敗北：0点</p>
+                                    </div>
+
+                                    <div class="step-card">
+                                        <div class="step-number">3</div>
+                                        <h6 class="fw-bold mb-2">順位決定</h6>
+                                        <p class="mb-0">勝ち点 → 得失点差 → 総得点</p>
+                                    </div>
+
+                                    <div class="warning-box">
+                                        <h6 class="fw-bold mb-2">
+                                            <i class="bi bi-exclamation-triangle-fill text-warning"></i> 重要
+                                        </h6>
+                                        <ul class="mb-0">
+                                            <li>下位3クラブはチャンピオンシップへ降格</li>
+                                            <li>上位クラブは欧州大会へ出場</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#step3">
+                                    <i class="bi bi-3-circle-fill me-2" style="color: var(--primary-color);"></i>
+                                    試合の見どころ
+                                </button>
+                            </h2>
+                            <div id="step3" class="accordion-collapse collapse" data-bs-parent="#leagueGuideAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mb-3">注目ポイント</h5>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="card border-0 bg-light p-3">
+                                                <h6 class="fw-bold mb-2">
+                                                    <i class="bi bi-diagram-3"></i> 戦術
+                                                </h6>
+                                                <ul class="small mb-0">
+                                                    <li>フォーメーションの違い</li>
+                                                    <li>ハイプレス vs ポゼッション</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <div class="card border-0 bg-light p-3">
+                                                <h6 class="fw-bold mb-2">
+                                                    <i class="bi bi-person-running"></i> 選手
+                                                </h6>
+                                                <ul class="small mb-0">
+                                                    <li>スター選手の個人技</li>
+                                                    <li>若手有望株の成長</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#step4">
+                                    <i class="bi bi-4-circle-fill me-2" style="color: var(--primary-color);"></i>
+                                    クラブの楽しみ方
+                                </button>
+                            </h2>
+                            <div id="step4" class="accordion-collapse collapse" data-bs-parent="#leagueGuideAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mb-3">応援スタイル</h5>
+                                    <ul>
+                                        <li>推しクラブを決める</li>
+                                        <li>ライバル関係（ダービー）を知る</li>
+                                        <li>スタジアム文化・チャントを楽しむ</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#step5">
+                                    <i class="bi bi-5-circle-fill me-2" style="color: var(--primary-color);"></i>
+                                    主要クラブ一覧
+                                </button>
+                            </h2>
+                            <div id="step5" class="accordion-collapse collapse" data-bs-parent="#leagueGuideAccordion">
+                                <div class="accordion-body">
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>クラブ</th>
+                                                    <th>本拠地</th>
+                                                    <th>特徴</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>マンチェスター・シティ</strong></td>
+                                                    <td>マンチェスター</td>
+                                                    <td>ポゼッション重視・戦術完成度が高い</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>マンチェスター・ユナイテッド</strong></td>
+                                                    <td>マンチェスター</td>
+                                                    <td>世界的ファン数・伝統の名門</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>リヴァプール</strong></td>
+                                                    <td>リヴァプール</td>
+                                                    <td>ハイプレス・攻守の切り替えが速い</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>アーセナル</strong></td>
+                                                    <td>ロンドン</td>
+                                                    <td>若手主体・攻撃的サッカー</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>チェルシー</strong></td>
+                                                    <td>ロンドン</td>
+                                                    <td>資金力と選手層の厚さ</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>トッテナム</strong></td>
+                                                    <td>ロンドン</td>
+                                                    <td>攻撃志向・スピード重視</td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- サイドバー -->
+            <div class="col-lg-4">
+                <!-- 動画ガイド -->
+                <div class="guide-card mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--brown-color);">
+                        <i class="bi bi-play-circle"></i> 動画ガイド
+                    </h5>
+
+                    <div class="video-thumbnail">
+                        <i class="bi bi-play-circle-fill"></i>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">プレミアリーグ観戦の基礎知識</h6>
+                    <p class="text-muted small mb-3">再生時間: 12:45</p>
+
+                    <button class="btn btn-primary w-100 rounded-pill">
+                        <i class="bi bi-play-fill"></i> 再生する
+                    </button>
+                </div>
+
+
+                <!-- おすすめ記事 -->
+                <div class="guide-card mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--brown-color);">
+                        <i class="bi bi-bookmark-star"></i> おすすめ記事
+                    </h5>
+
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6 class="fw-bold mb-1 small">プレミアリーグの仕組み完全ガイド</h6>
+                        <p class="text-muted small mb-0">試合数・勝ち点・順位の決まり方を解説</p>
+                    </div>
+
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6 class="fw-bold mb-1 small">ビッグ6クラブ徹底比較</h6>
+                        <p class="text-muted small mb-0">歴史・戦術・ライバル関係が一目でわかる</p>
+                    </div>
+
+                    <div class="mb-0">
+                        <h6 class="fw-bold mb-1 small">初心者が注目すべき選手10人</h6>
+                        <p class="text-muted small mb-0">今季のスター＆若手有望株を紹介</p>
+                    </div>
+                </div>
+
+                <!-- よく読まれているガイド -->
+                <div class="guide-card">
+                    <h5 class="fw-bold mb-3" style="color: var(--brown-color);">
+                        <i class="bi bi-fire"></i> 人気ランキング
+                    </h5>
+                    <ol class="ps-3">
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none text-dark">
+                                <small class="fw-bold">プレミアリーグの仕組みを完全解説</small>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none text-dark">
+                                <small class="fw-bold">ビッグ6クラブの歴史と特徴</small>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none text-dark">
+                                <small class="fw-bold">今季注目のスター選手ランキング</small>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none text-dark">
+                                <small class="fw-bold">初心者向け｜試合の見どころ解説</small>
+                            </a>
+                        </li>
+                        <li class="mb-0">
+                            <a href="#" class="text-decoration-none text-dark">
+                                <small class="fw-bold">プレミアリーグ用語集</small>
+                            </a>
+                        </li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi text-danger"></i> PremierLeagueHUB
+                    </h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // アコーディオンの動作確認
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('飼い方ガイドページが読み込まれました');
+        });
+    </script>
+</body>
+
+</html>

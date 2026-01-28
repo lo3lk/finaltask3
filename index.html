@@ -1,83 +1,119 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetLife - ペット情報・飼い方ガイド</title>
+    <title>PremierLeagueHUB-ホーム</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
     <style>
-        :root {
-            --primary-color: #10b981;
-            --secondary-color: #f59e0b;
-            --accent-color: #fb923c;
-            --brown-color: #78350f;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fef3c7;
-        }
-        
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .navbar-brand {
-            font-weight: bold;
-            color: var(--primary-color) !important;
-            font-size: 1.5rem;
-        }
-        
-        .nav-link {
-            color: var(--brown-color) !important;
-            font-weight: 500;
-            margin: 0 10px;
-        }
-        
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-        }
-        
         .hero-section {
-            background: linear-gradient(135deg, #dcfce7 0%, #fed7aa 100%);
+            position: relative;
+            background-image: url(img/ヘッダー画像.webp);
+            background-size: cover;
             padding: 80px 0;
-            border-radius: 0 0 50px 50px;
             margin-bottom: 50px;
+            z-index: 1;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            /* 黒い影で文字をくっきり表示（視認性アップ） */
         }
-        
-        .hero-image {
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 500px;
-            animation: float 3s ease-in-out infinite;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
         }
-        
+
+        /* 見出しの下にあるサブテキスト */
+        .hero-section p {
+            color: #e8e8e8;
+            font-weight: 500;
+        }
+
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
         }
-        
-        .pet-card {
-            background: white;
+
+        /* クラブカード（枠のない通常状態） */
+        .club-card {
+            background: #ffffff;
             border-radius: 30px;
             padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            /* 影を付ける */
             transition: all 0.3s ease;
+            /* アニメーションを滑らかに */
             height: 100%;
-            border: 3px solid transparent;
+            position: relative;
+            /* 後で擬似要素を重ねるため必要 */
+            z-index: 1;
+            /* 擬似要素より上に表示 */
         }
-        
-        .pet-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            border-color: var(--primary-color);
+
+        /* ホバーした時にだけ表示する “グラデーション枠” */
+        .club-card::after {
+            content: "";
+            /* 擬似要素を表示するため必要 */
+            position: absolute;
+            /* 親要素の位置に重ねる */
+            inset: 0;
+            /* 上下左右を親ぴったりに */
+            border-radius: 30px;
+            padding: 5px;
+            /* 枠の太さ */
+
+            /* グラデーションの線を作る */
+            background: linear-gradient(45deg, #38003c, #00ff87);
+
+            /* 透明な部分を作り、枠だけ見せる */
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+            opacity: 0;
+            /* 初期状態は透明（表示しない） */
+            transition: opacity 0.3s ease;
+            /* ふわっと出すアニメーション */
+            pointer-events: none;
+            /* これがないと詳細を見るボタンが押せない */
         }
-        
-        .pet-icon {
+
+        /* ホバー時の動き */
+        .club-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            /* ちょっと浮く＆拡大 */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            /* 影を強める */
+        }
+
+        /* ホバー時は枠を表示 */
+        .club-card:hover::after {
+            opacity: 1;
+            /* 枠がふわっと表示 */
+        }
+
+        .club-icon {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            object-fit: contain;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -86,26 +122,16 @@
             margin: 0 auto 20px;
             color: white;
         }
-        
-        .category-badge {
-            background: var(--secondary-color);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-        
+
         .feature-card {
             background: white;
             border-radius: 25px;
             padding: 40px;
             text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
             height: 100%;
         }
-        
+
         .feature-icon {
             width: 80px;
             height: 80px;
@@ -115,12 +141,12 @@
             align-items: center;
             justify-content: center;
             font-size: 2.5rem;
-            color: var(--primary-color);
+            color: #ffffff;
             margin: 0 auto 20px;
         }
-        
+
         .btn-primary-custom {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, #38003c, #00ff87);
             border: none;
             color: white;
             padding: 15px 40px;
@@ -129,60 +155,31 @@
             font-size: 1.1rem;
             transition: all 0.3s ease;
         }
-        
+
         .btn-primary-custom:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            color: #ffffff !important;
         }
-        
+
         .section-title {
             position: relative;
             display: inline-block;
             margin-bottom: 40px;
         }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            border-radius: 2px;
-        }
-        
-        footer {
-            background-color: var(--brown-color);
-            color: white;
-            padding: 40px 0;
-            margin-top: 80px;
-            border-radius: 50px 50px 0 0;
-        }
-        
-        .stats-box {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-        
-        .stats-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
     </style>
 </head>
+
 <body>
     <!-- ナビゲーションバー -->
-    <nav class="navbar navbar-expand-lg sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="bi bi-heart-fill text-danger"></i> PetLife
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -191,21 +188,24 @@
                         <a class="nav-link active" href="#">ホーム</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">ペット図鑑</a>
+                        <a class="nav-link" href="player-list.html">選手</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">飼い方ガイド</a>
+                        <a class="nav-link" href="team-list.html">クラブ</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Q&A</a>
+                        <a class="nav-link" href="rank.html">順位表</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">飼育記録</a>
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">記録投稿</a>
                     </li>
                 </ul>
-                <button class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
                     <i class="bi bi-person-circle"></i> ログイン
-                </button>
+                </a>
             </div>
         </div>
     </nav>
@@ -215,253 +215,160 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h1 class="display-3 fw-bold mb-4" style="color: var(--brown-color);">
-                        あなたにぴったりの<br>
-                        ペットを見つけよう
+                    <h1 class="display-3 fw-bold mb-4" style="color: #ffffff;">
+                        お気に入りの<br>
+                        選手を見つけよう
                     </h1>
-                    <p class="lead mb-4" style="color: #78350f;">
-                        ペットとの幸せな暮らしをサポートする情報サイト。<br>
-                        飼い方、健康管理、しつけまで詳しく解説！
+                    <p class="lead mb-4">
+                        選手情報、移籍ニュース、成績まで徹底分析！
                     </p>
                     <div class="d-flex gap-3">
-                        <button class="btn btn-primary-custom">
-                            <i class="bi bi-search"></i> ペットを探す
-                        </button>
-                        <button class="btn btn-outline-dark rounded-pill px-4 py-3 fw-bold">
-                            <i class="bi bi-book"></i> 飼い方を学ぶ
-                        </button>
+                        <a href="player-list.html" class="btn btn-primary-custom d-flex align-items-center">
+                            <i class="bi bi-search me-1"></i> 選手を探す
+                        </a>
+                        <a href="team-list.html" class="btn btn-primary-custom d-flex align-items-center">
+                            <i class="bi bi-book me-1"></i> チームを探す
+                        </a>
                     </div>
-                </div>
-                <div class="col-lg-6 text-center">
-                    <img src="https://placehold.co/500x400/10b981/ffffff?text=Happy+Pets" class="hero-image" alt="ペットイラスト">
                 </div>
             </div>
         </div>
     </div>
 
     <div class="container">
-        <!-- 統計情報 -->
-        <div class="row g-4 mb-5">
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">500+</div>
-                    <p class="text-muted mb-0">掲載ペット種類</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">10,000+</div>
-                    <p class="text-muted mb-0">飼育記録</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">3,000+</div>
-                    <p class="text-muted mb-0">Q&A投稿</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-box">
-                    <div class="stats-number">50,000+</div>
-                    <p class="text-muted mb-0">ユーザー数</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 人気のペット -->
+        <!-- 人気クラブ -->
         <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-star-fill text-warning"></i> 人気のペット
+            <h2 class="text-center fw-bold section-title" style="color: black;">
+                <i class="bi bi-star-fill text-warning"></i> 人気クラブ
             </h2>
-            <p class="text-center text-muted mb-5">多くの方に選ばれているペットたち</p>
 
             <div class="row g-4">
+                <!-- リヴァプール -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon">
-                            <i class="bi bi-emoji-smile"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/Liverpool.webp" alt="Liverpool" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge">犬</span>
-                            <h4 class="fw-bold mb-3">柴犬</h4>
+                            <h4 class="fw-bold mb-3">リヴァプール</h4>
                             <p class="text-muted mb-4">
-                                日本原産の愛らしい犬種。忠実で賢く、家族思いの性格が魅力です。
+                                堅守速攻を武器とした伝統あるチーム。熱狂的なサポーターが特徴。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-success rounded-pill w-100">
+                            <a href="team/Liverpool.html" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
 
+                <!-- マンチェスター・シティ -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #f59e0b, #fb923c);">
-                            <i class="bi bi-emoji-heart-eyes"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/manchester_city.webp" alt="Manchester City" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge" style="background: #fb923c;">猫</span>
-                            <h4 class="fw-bold mb-3">アメリカンショートヘア</h4>
+                            <h4 class="fw-bold mb-3">マンチェスター・シティ</h4>
                             <p class="text-muted mb-4">
-                                人懐っこく遊び好きな性格。初心者にもおすすめの猫種です。
+                                パスワークとポゼッションを重視した攻撃的スタイル。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-warning rounded-pill w-100">
+                            <a href="team/city.html" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
 
+                <!-- アーセナル -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
-                            <i class="bi bi-droplet-fill"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/arsenal.webp" alt="Arsenal" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge" style="background: #06b6d4;">小動物</span>
-                            <h4 class="fw-bold mb-3">ハムスター</h4>
+                            <h4 class="fw-bold mb-3">アーセナル</h4>
                             <p class="text-muted mb-4">
-                                小さくて可愛らしいペット。省スペースで飼育できるのが魅力。
+                                テクニカルなサッカーで知られる伝統あるロンドンのクラブ。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★★</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-info rounded-pill w-100">
+                            <a href="team/arsenal.html" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
 
+                <!-- マンチェスター・ユナイテッド -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
-                            <i class="bi bi-feather"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/manchester_united.webp" alt="Manchester United" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge" style="background: #8b5cf6;">鳥類</span>
-                            <h4 class="fw-bold mb-3">セキセイインコ</h4>
+                            <h4 class="fw-bold mb-3">マンチェスター・ユナイテッド</h4>
                             <p class="text-muted mb-4">
-                                おしゃべり好きで人懐っこい小鳥。カラフルな羽が美しい。
+                                世界中に熱狂的なファンを持つ歴史ある名門クラブ。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                            </div>
-                            <button class="btn rounded-pill w-100" style="border: 2px solid #8b5cf6; color: #8b5cf6;">
+                            <a href="#" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
 
+                <!-- チェルシー -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #14b8a6, #10b981);">
-                            <i class="bi bi-water"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/chelsea.webp" alt="Chelsea" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge" style="background: #14b8a6;">爬虫類</span>
-                            <h4 class="fw-bold mb-3">ヒョウモントカゲモドキ</h4>
+                            <h4 class="fw-bold mb-3">チェルシー</h4>
                             <p class="text-muted mb-4">
-                                飼育しやすい爬虫類として人気。穏やかな性格で可愛らしい。
+                                多額な資金力を背景に若手スター選手が多数在籍。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★☆☆</div>
-                                </div>
-                            </div>
-                            <button class="btn rounded-pill w-100" style="border: 2px solid #14b8a6; color: #14b8a6;">
+                            <a href="#" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
 
+                <!-- トッテナム -->
                 <div class="col-md-4">
-                    <div class="pet-card">
-                        <div class="pet-icon" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
-                            <i class="bi bi-diagram-3-fill"></i>
+                    <div class="club-card">
+                        <div>
+                            <img src="img/Tottenham.webp" alt="Tottenham" class="club-icon">
                         </div>
                         <div class="text-center">
-                            <span class="category-badge" style="background: #3b82f6;">魚類</span>
-                            <h4 class="fw-bold mb-3">金魚</h4>
+                            <h4 class="fw-bold mb-3">トッテナム</h4>
                             <p class="text-muted mb-4">
-                                日本の伝統的な観賞魚。優雅な泳ぎと美しい姿が魅力的。
+                                若手育成に定評があり、攻撃的スタイルが魅力。
                             </p>
-                            <div class="d-flex justify-content-around mb-3">
-                                <div>
-                                    <small class="text-muted d-block">飼いやすさ</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                                <div>
-                                    <small class="text-muted d-block">人気度</small>
-                                    <div class="text-warning">★★★★☆</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-primary rounded-pill w-100">
+                            <a href="#" class="btn btn-outline-success rounded-pill w-100">
                                 詳細を見る <i class="bi bi-arrow-right"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
+
+
         </section>
 
         <!-- サービス特徴 -->
         <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-check-circle-fill text-success"></i> PetLifeの特徴
+            <h2 class="text-center fw-bold section-title" style="color:black">
+                <i class="bi bi-check-circle-fill text-success"></i> PremierLeagueHUBの特徴
             </h2>
-            <p class="text-center text-muted mb-5">ペットライフを全力でサポート</p>
-
             <div class="row g-4">
                 <div class="col-md-4">
                     <div class="feature-card">
                         <div class="feature-icon">
                             <i class="bi bi-book"></i>
                         </div>
-                        <h4 class="fw-bold mb-3">詳しい飼育ガイド</h4>
+                        <h4 class="fw-bold mb-3">詳しい選手の情報</h4>
                         <p class="text-muted">
-                            初心者にもわかりやすい飼育方法や健康管理の情報を豊富に掲載しています。
+                            初心者にもわかりやすい情報やプレイヤースタッツを豊富に掲載しています。
                         </p>
                     </div>
                 </div>
@@ -470,9 +377,9 @@
                         <div class="feature-icon">
                             <i class="bi bi-chat-dots"></i>
                         </div>
-                        <h4 class="fw-bold mb-3">Q&Aコミュニティ</h4>
+                        <h4 class="fw-bold mb-3">ファンコミュニティ</h4>
                         <p class="text-muted">
-                            経験豊富な飼い主さんたちがあなたの疑問に答えてくれます。
+                            試合や選手についてファン同士で語り合えるコミュニティ機能。
                         </p>
                     </div>
                 </div>
@@ -481,69 +388,15 @@
                         <div class="feature-icon">
                             <i class="bi bi-journal-text"></i>
                         </div>
-                        <h4 class="fw-bold mb-3">飼育記録管理</h4>
+                        <h4 class="fw-bold mb-3">試合データ管理</h4>
                         <p class="text-muted">
-                            ペットの成長や健康状態を記録して、大切な思い出を残せます。
+                            試合結果・スタッツ・順位表を分かりやすくまとめています。
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- カテゴリから探す -->
-        <section class="mb-5">
-            <h2 class="text-center fw-bold section-title" style="color: var(--brown-color);">
-                <i class="bi bi-grid-3x3-gap-fill"></i> カテゴリから探す
-            </h2>
-            <p class="text-center text-muted mb-5">好みのペットカテゴリを選択</p>
-
-            <div class="row g-3">
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(251, 146, 60, 0.1); color: var(--secondary-color);">
-                                <i class="bi bi-heart-fill"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">犬</h5>
-                            <small class="text-muted">120種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(251, 146, 60, 0.1); color: #fb923c;">
-                                <i class="bi bi-balloon-heart"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">猫</h5>
-                            <small class="text-muted">80種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
-                                <i class="bi bi-brightness-alt-high"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">小動物</h5>
-                            <small class="text-muted">45種類</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-6 col-md-3">
-                    <a href="#" class="text-decoration-none">
-                        <div class="feature-card">
-                            <div class="feature-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
-                                <i class="bi bi-cloud"></i>
-                            </div>
-                            <h5 class="fw-bold" style="color: var(--brown-color);">鳥類</h5>
-                            <small class="text-muted">35種類</small>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
     </div>
 
     <!-- フッター -->
@@ -552,9 +405,9 @@
             <div class="row">
                 <div class="col-md-4 mb-4">
                     <h5 class="fw-bold mb-3">
-                        <i class="bi bi-heart-fill text-danger"></i> PetLife
+                        <i class="bi text-danger"></i> PremierLeagueHUB
                     </h5>
-                    <p>ペットとの幸せな暮らしを応援する情報サイト</p>
+                    <p>プレミアリーグの情報サイト</p>
                 </div>
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-3">サイト情報</h6>
@@ -583,10 +436,11 @@
                 </div>
             </div>
             <hr class="border-light">
-            <p class="text-center mb-0">&copy; 2024 PetLife. All rights reserved.</p>
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

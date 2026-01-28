@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premier League 順位表（全クラブ）</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="icon" href="img/favicon(3).ico">
+    <style>
+        .standings th,
+        .standings td {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .club-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .position-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .position-1 {
+            background: #facc15;
+        }
+
+        /* 1位 ゴールド */
+        .position-2 {
+            background: #9b9995;
+        }
+
+        /* 2位 オレンジ */
+        .position-3 {
+            background: #a54d0e;
+        }
+
+        /* 3位 ブロンズ */
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/premier_log.webp" alt="PremierLeagueLogo" style="height: 40px;" class="me-1">
+                PremierLeagueHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="player-list.html">選手</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="team-list.html">クラブ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">順位表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">ガイド</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">記録投稿</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-outline-success ms-3 rounded-pill fw-bold">
+                    <i class="bi bi-person-circle"></i> ログイン
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <h1 class="display-6 fw-bold mb-4 text-center">Premier League 順位表</h1>
+
+        <div class="table-responsive">
+            <table class="table table-hover standings align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>順位</th>
+                        <th>クラブ</th>
+                        <th>試合</th>
+                        <th>勝</th>
+                        <th>分</th>
+                        <th>負</th>
+                        <th>得点</th>
+                        <th>失点</th>
+                        <th>得失点差</th>
+                        <th>勝点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="position-badge position-1">1</span></td>
+                        <td><img src="img/team/シティ.webp" class="club-logo"> <strong>マンチェスター・シティ</strong></td>
+                        <td>38</td>
+                        <td>28</td>
+                        <td>6</td>
+                        <td>4</td>
+                        <td>89</td>
+                        <td>30</td>
+                        <td>+59</td>
+                        <td><strong>90</strong></td>
+                    </tr>
+                    <tr>
+                        <td><span class="position-badge position-2">2</span></td>
+                        <td><img src="img/team/リヴァプール.webp" class="club-logo"> <strong>リヴァプール</strong></td>
+                        <td>38</td>
+                        <td>26</td>
+                        <td>7</td>
+                        <td>5</td>
+                        <td>85</td>
+                        <td>32</td>
+                        <td>+53</td>
+                        <td><strong>85</strong></td>
+                    </tr>
+                    <tr>
+                        <td><span class="position-badge position-3">3</span></td>
+                        <td><img src="img/team/アーセナル.webp" class="club-logo"> <strong>アーセナル</strong></td>
+                        <td>38</td>
+                        <td>24</td>
+                        <td>8</td>
+                        <td>6</td>
+                        <td>78</td>
+                        <td>35</td>
+                        <td>+43</td>
+                        <td><strong>80</strong></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><img src="img/team/チェルシー.webp" class="club-logo"> <strong>チェルシー</strong></td>
+                        <td>38</td>
+                        <td>21</td>
+                        <td>9</td>
+                        <td>8</td>
+                        <td>70</td>
+                        <td>40</td>
+                        <td>+30</td>
+                        <td><strong>72</strong></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><img src="img/team/トッテナム.webp" class="club-logo"> <strong>トッテナム</strong></td>
+                        <td>38</td>
+                        <td>20</td>
+                        <td>10</td>
+                        <td>8</td>
+                        <td>65</td>
+                        <td>45</td>
+                        <td>+20</td>
+                        <td><strong>70</strong></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><img src="img/team/ユナイテッド.webp" class="club-logo"> <strong>マンチェスター・ユナイテッド</strong></td>
+                        <td>38</td>
+                        <td>19</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>60</td>
+                        <td>50</td>
+                        <td>+10</td>
+                        <td><strong>66</strong></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><img src="img/team/サンダーランド.webp" class="club-logo"> <strong>サンダーランド</strong></td>
+                        <td>38</td>
+                        <td>17</td>
+                        <td>11</td>
+                        <td>10</td>
+                        <td>55</td>
+                        <td>48</td>
+                        <td>+7</td>
+                        <td><strong>62</strong></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><img src="img/team/ブライトン.webp" class="club-logo"> <strong>ブライトン</strong></td>
+                        <td>38</td>
+                        <td>16</td>
+                        <td>12</td>
+                        <td>10</td>
+                        <td>50</td>
+                        <td>45</td>
+                        <td>+5</td>
+                        <td><strong>60</strong></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td><img src="img/team/フラム.webp" class="club-logo"> <strong>フラム</strong></td>
+                        <td>38</td>
+                        <td>15</td>
+                        <td>11</td>
+                        <td>12</td>
+                        <td>48</td>
+                        <td>46</td>
+                        <td>+2</td>
+                        <td><strong>56</strong></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td><img src="img/team/パレス.webp" class="club-logo"> <strong>クリスタル・パレス</strong></td>
+                        <td>38</td>
+                        <td>14</td>
+                        <td>12</td>
+                        <td>12</td>
+                        <td>46</td>
+                        <td>45</td>
+                        <td>+1</td>
+                        <td><strong>54</strong></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td><img src="img/team/エヴァートン.webp" class="club-logo"> <strong>エヴァートン</strong></td>
+                        <td>38</td>
+                        <td>14</td>
+                        <td>10</td>
+                        <td>14</td>
+                        <td>45</td>
+                        <td>48</td>
+                        <td>-3</td>
+                        <td><strong>52</strong></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td><img src="img/team/アストン・ヴィラ.webp" class="club-logo"> <strong>アストン・ヴィラ</strong></td>
+                        <td>38</td>
+                        <td>13</td>
+                        <td>11</td>
+                        <td>14</td>
+                        <td>43</td>
+                        <td>46</td>
+                        <td>-3</td>
+                        <td><strong>50</strong></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td><img src="img/team/リーズ.webp" class="club-logo"> <strong>リーズ</strong></td>
+                        <td>38</td>
+                        <td>12</td>
+                        <td>12</td>
+                        <td>14</td>
+                        <td>40</td>
+                        <td>45</td>
+                        <td>-5</td>
+                        <td><strong>48</strong></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td><img src="img/team/ニューカッスル.webp" class="club-logo"> <strong>ニューカッスル</strong></td>
+                        <td>38</td>
+                        <td>11</td>
+                        <td>12</td>
+                        <td>15</td>
+                        <td>38</td>
+                        <td>44</td>
+                        <td>-6</td>
+                        <td><strong>45</strong></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td><img src="img/team/ブレントフォード.webp" class="club-logo"> <strong>ブレントフォード</strong></td>
+                        <td>38</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>18</td>
+                        <td>35</td>
+                        <td>50</td>
+                        <td>-15</td>
+                        <td><strong>40</strong></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td><img src="img/team/ノッティンガム.webp" class="club-logo"> <strong>ノッティンガム・フォレスト</strong></td>
+                        <td>38</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>19</td>
+                        <td>33</td>
+                        <td>52</td>
+                        <td>-19</td>
+                        <td><strong>37</strong></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td><img src="img/team/ウルブス.webp" class="club-logo"> <strong>ウルヴァーハンプトン</strong></td>
+                        <td>38</td>
+                        <td>8</td>
+                        <td>12</td>
+                        <td>18</td>
+                        <td>30</td>
+                        <td>50</td>
+                        <td>-20</td>
+                        <td><strong>36</strong></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td><img src="img/team/バーンリー.webp" class="club-logo"> <strong>バーンリー</strong></td>
+                        <td>38</td>
+                        <td>7</td>
+                        <td>10</td>
+                        <td>21</td>
+                        <td>28</td>
+                        <td>55</td>
+                        <td>-27</td>
+                        <td><strong>31</strong></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td><img src="img/team/ボーンマス.webp" class="club-logo"> <strong>ボーンマス</strong></td>
+                        <td>38</td>
+                        <td>6</td>
+                        <td>11</td>
+                        <td>21</td>
+                        <td>25</td>
+                        <td>54</td>
+                        <td>-29</td>
+                        <td><strong>29</strong></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td><img src="img/team/ウエストハム.webp" class="club-logo"> <strong>ウェストハム</strong></td>
+                        <td>38</td>
+                        <td>5</td>
+                        <td>10</td>
+                        <td>23</td>
+                        <td>20</td>
+                        <td>60</td>
+                        <td>-40</td>
+                        <td><strong>25</strong></td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi text-danger"></i> PremierLeagueHUB
+                    </h5>
+                    <p>プレミアリーグの情報サイト</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サイト情報</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">利用規約</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">プライバシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="fw-bold mb-3">サポート</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">ヘルプ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">お問い合わせ</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">フォローする</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PremierLeagueHUB. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
