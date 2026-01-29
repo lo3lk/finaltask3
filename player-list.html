@@ -21,6 +21,14 @@
             color: #ffffff;
         }
 
+        /* スマホ専用調整 */
+        @media (max-width: 768px) {
+            .page-header {
+                background-position: top center;
+                padding: 60px 0 40px;
+            }
+        }
+
         .page-header::before {
             content: "";
             position: absolute;

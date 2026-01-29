@@ -21,6 +21,14 @@
             /* 黒い影で文字をくっきり表示（視認性アップ） */
         }
 
+        /* スマホ専用調整 */
+        @media (max-width: 768px) {
+            .hero-section {
+                background-position: top center;
+                padding: 60px 0 40px;
+            }
+        }
+
         .hero-section::before {
             content: "";
             position: absolute;

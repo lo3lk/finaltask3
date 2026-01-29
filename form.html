@@ -32,6 +32,14 @@
             /* 黒い影で文字をくっきり表示（視認性アップ） */
         }
 
+        /* スマホ専用調整 */
+        @media (max-width: 768px) {
+            .page-header {
+                background-position: top center;
+                padding: 60px 0 40px;
+            }
+        }
+
         .page-header::before {
             content: "";
             position: absolute;
@@ -42,7 +50,7 @@
             background: rgba(0, 0, 0, 0.2);
             z-index: -1;
         }
-        
+
 
         .form-container {
             background: white;
@@ -153,7 +161,7 @@
 
         .category-option input[type="radio"]:checked+.category-label {
             border-color: var(--primary-color);
-            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            background: linear-gradient(135deg, #dcfce7, #eaaafe);
             font-weight: 700;
         }
 
@@ -296,7 +304,7 @@
         }
 
         .info-card {
-            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            background: linear-gradient(135deg, #dcfce7, #eaaafe);
             border-radius: 20px;
             padding: 25px;
             margin-bottom: 30px;

@@ -28,6 +28,14 @@
             /* 黒い影で文字をくっきり表示（視認性アップ） */
         }
 
+        /* スマホ専用調整 */
+        @media (max-width: 768px) {
+            .page-header {
+                background-position: top center;
+                padding: 60px 0 40px;
+            }
+        }
+
         .page-header::before {
             content: "";
             position: absolute;
@@ -153,7 +161,7 @@
         }
 
         .tip-box {
-            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            background: linear-gradient(135deg, #dcfce7, #eaaafe);
             border-radius: 20px;
             padding: 25px;
             margin: 20px 0;
@@ -220,7 +228,7 @@
         }
 
         .search-box button {
-            background: linear-gradient(135deg, #dcfce7,#eaaafe);
+            background: linear-gradient(135deg, #dcfce7, #eaaafe);
             border: none;
             padding: 12px 30px;
             border-radius: 50px;
